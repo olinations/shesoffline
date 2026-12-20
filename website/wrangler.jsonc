@@ -1,0 +1,14 @@
+// Cloudflare Workers static-assets config. `npx wrangler deploy` uploads the
+// built site in ./dist; the `_headers` file in it still applies.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shesoffline",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /wishlist is served from wishlist.html
+    "html_handling": "auto-trailing-slash",
+    // unknown paths get dist/404.html with a 404 status
+    "not_found_handling": "404-page",
+  },
+}

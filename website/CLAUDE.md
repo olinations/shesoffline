@@ -5,7 +5,7 @@ The personal creator website for Harmony at https://shesoffline.xyz. It is a sta
 ## Repository layout
 
 - The Git root is the parent folder `ShesOffline/`. Its `.gitignore` tracks **only** `website/`, because the parent folder holds personal photos and videos that must never be committed. Don't change that ignore rule, and don't move or `git add` anything outside `website/`.
-- Cloudflare Pages builds with Root directory `website`, build command `npm run build` and output `dist`.
+- Deployed as a Cloudflare **Worker** with static assets (Workers Builds): Root directory `website`, build command `npm run build`, deploy command `npx wrangler deploy`, configured by `wrangler.jsonc` (serves `dist/`).
 
 ## Commands
 

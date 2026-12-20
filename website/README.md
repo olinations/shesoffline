@@ -259,6 +259,8 @@ The `utm_*` parameters are carried forward as visitors move between pages, so a 
 > Verified against Cloudflare's and Namecheap's documentation on 19 December 2026. Dashboard labels change from time to time; if one doesn't match, look for the nearest equivalent.
 >
 > **Note:** Cloudflare now recommends **Workers Builds** for _new_ Git-connected projects, but **Pages with Git integration is still supported**, and this project targets it. A Git-integrated Pages project can't later be switched to Direct Upload.
+>
+> **Live project:** the `shesoffline` project was actually created as a **Worker** (Workers Builds). Its settings are: Root directory `website`, Build command `npm run build`, Deploy command `npx wrangler deploy`. `wrangler.jsonc` tells Wrangler to upload `dist/` as static assets, serve `/wishlist` from `wishlist.html`, and use `404.html` for unknown paths. `_headers` still applies.
 
 **Nothing here has been done for you.** Creating accounts, repositories and DNS changes are left for you to do and approve.
 
