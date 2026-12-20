@@ -10,40 +10,31 @@ export const content = {
       exclusive: { title: 'My Private World', subtitle: "A side of me you don't see everywhere." },
       wishlist: { title: 'Spoil Me', subtitle: "A few things I'm dreaming of." },
       gifts: { title: 'Make My Day', subtitle: 'A little love goes a long way.' },
+      style: { title: 'Shop My Style', subtitle: 'A little piece of my wardrobe.' },
     },
-    intro: {
-      heading: 'The best things happen offline.',
-      body: 'This is my little corner beyond the feed: the things I love, the things I dream about, and a few moments I keep a little closer. Make yourself at home.',
-      aboutLink: 'More about me',
-    },
+    /** Shown under the tagline only while none of the three destinations is live. */
+    comingSoon: 'More of my world, coming soon.',
   },
 
   wishlist: {
     eyebrow: 'Wishlist',
     title: 'Spoil me ♡',
     subtitle: 'For those who love making me smile.',
-    featuredLabel: 'Top of my list',
-    filterLabel: 'Filter by category',
-    allLabel: 'All',
-    fullListCta: 'View my full wishlist',
-    fullListUnavailable: 'My full wishlist is coming soon.',
-    privacyNote:
-      'Gifts are sent through the gifting provider, so my address stays private. Prices are a guide; the provider shows the final amount.',
-    footer: 'Gifts are always appreciated, never expected.',
+    giftCta: 'Gift this',
+    fullListCta: 'See my full wishlist',
+    privacyNote: (provider: string) =>
+      `Gifts are sent through ${provider}, so my address stays private. Prices are a guide; ${provider} shows the final amount.`,
+    footer: 'Always appreciated, never expected.',
   },
 
   gifts: {
     eyebrow: 'Gifts',
     title: 'Make my day ♡',
     subtitle: 'Sometimes the little things mean the most.',
-    amountLegend: 'Choose an amount',
-    customLabel: 'Your amount',
-    customOption: 'Something else',
-    unavailable: 'Gifting is opening soon. Thank you for even thinking of me ♡',
-    disclosure: [
-      'Payments are completed securely on the provider’s own website. This site never sees, collects or stores your card or payment details.',
-      'Gifts are entirely voluntary and are not payment for any content, service or anything else in return.',
-    ],
+    sendCta: 'Send a gift',
+    customCta: 'Choose your own amount',
+    disclosure: (provider: string) =>
+      `Gifts are entirely voluntary: nothing, including content, services or contact, is promised in return. Payment happens on ${provider}; this site never sees your card details.`,
   },
 
   exclusive: {
@@ -52,8 +43,24 @@ export const content = {
     body: 'A more personal side of me, shared away from the timeline.',
     platformName: 'OnlyFans',
     ageNotice:
-      'This link leaves She’s Offline for OnlyFans, a separate platform for adults aged 18 and over. Its content, pricing and terms are governed by OnlyFans.',
-    unavailable: 'Coming soon.',
+      'This link leaves She’s Offline for OnlyFans, a separate platform for adults with its own pricing and terms.',
+  },
+
+  style: {
+    eyebrow: 'Style',
+    title: 'Shop My Style',
+    subtitle: 'A little piece of my wardrobe.',
+    featuredLabel: 'Featured look',
+    productsLabel: 'In this look',
+    shopCta: 'Shop',
+    shopAllCta: 'Shop the full look',
+    disclosure:
+      'Some links on this page are affiliate links: if you buy through them, I may earn a small commission at no extra cost to you.',
+    affiliateNote: 'Affiliate links',
+  },
+
+  legal: {
+    title: 'Privacy & terms',
   },
 
   about: {
@@ -79,15 +86,6 @@ export const content = {
         body: 'This space is for kindness, compliments and people who leave things a little brighter than they found them.',
       },
     ],
-  },
-
-  contact: {
-    eyebrow: 'Contact',
-    title: 'Say hello',
-    body: 'For collaborations, kind words and anything in between.',
-    emailLabel: 'Email me',
-    instagramLabel: 'Message me on Instagram',
-    unavailable: 'Contact details are coming soon.',
   },
 
   notFound: {

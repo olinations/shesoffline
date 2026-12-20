@@ -26,7 +26,9 @@ export const site: SiteConfig = {
     exclusive: true,
     wishlist: true,
     gifts: true,
-    about: true,
+    style: true,
+    // Switched off for now; the page and its copy are kept for later.
+    about: false,
   },
 
   // Disabled until a provider is chosen. Example:

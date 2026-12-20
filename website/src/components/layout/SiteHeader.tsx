@@ -20,7 +20,7 @@ export function SiteHeader() {
               <li key={item.to}>
                 <NavLink
                   to={withAttribution(item.to, search)}
-                  className="eyebrow py-3 text-taupe-deep transition-colors duration-300 hover:text-ink aria-[current=page]:text-ink"
+                  className="eyebrow py-3 text-taupe-deep transition-colors duration-200 hover:text-ink aria-[current=page]:text-ink"
                 >
                   {item.label}
                 </NavLink>
@@ -28,7 +28,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <MobileMenu items={primaryNav} />
+        {primaryNav.length > 0 && <MobileMenu items={primaryNav} />}
       </div>
     </header>
   );

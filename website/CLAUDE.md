@@ -1,6 +1,6 @@
 # CLAUDE.md: She's Offline
 
-The personal creator website for Harmony at https://shesoffline.xyz. It is a static React SPA on Cloudflare Pages. See README.md for setup, deployment and the launch checklist.
+The personal creator website for Harmony at https://shesoffline.xyz. It is a static React SPA hosted on Cloudflare: a simple, mobile-first landing page that takes Instagram visitors to three destinations (My Private World → OnlyFans, Spoil Me → wishlist, Make My Day → gifting provider). See README.md for setup, deployment and the launch checklist.
 
 ## Repository layout
 
@@ -9,11 +9,12 @@ The personal creator website for Harmony at https://shesoffline.xyz. It is a sta
 
 ## Commands
 
-`npm run dev`, `npm run build`, `npm test`, `npm run test:e2e` and `npm run check` (runs everything). **Run `npm run check` before calling any change done.** It runs typecheck, lint, Prettier, Vitest, and a production build plus Playwright (WebKit and Chromium, viewports 375–1440).
+`npm run dev`, `npm run dev:preview` (shows unfinished features), `npm run build`, `npm test`, `npm run test:e2e` and `npm run check` (runs everything). **Run `npm run check` before calling any change done.** It runs typecheck, lint, Prettier, Vitest, and a production build plus Playwright (WebKit and Chromium, viewports 375–1440).
 
 ## Architecture
 
 - `src/config/*` is the **only** place content, links, gifts, images, feature flags, analytics and indexing are defined. Pages read config; they never hard-code copy or URLs. Gifts are added, removed or reordered in `gifts.ts` with no component changes.
+- `src/config/features.ts` decides what is public. The three destinations and their pages are always shown; a provider button whose URL is missing is rendered as a disabled `DisabledAction` (or a disabled "Coming soon" on a wishlist card) and links nowhere. `/legal` is published only after owner review; `src/config/preview.ts` (`VITE_PREVIEW_UNFINISHED=true`, `npm run dev:preview`) shows it before then. **Never fabricate links, and don't remove navigation, pages, photos or content without the owner's approval.**
 - `src/config/routes.ts` is the single source for page titles, descriptions and enabled routes, used by the app and by the build.
 - `build/site-plugin.ts` writes `<route>.html` for each enabled route, with page-specific meta, plus `404.html`, `robots.txt`, an optional `sitemap.xml`, and `_headers` (CSP and security headers from `build/headers.ts`). Files in `src/config/` and `build/` are loaded by Node at build time: **use explicit `.ts` extensions in their relative imports** and keep them free of browser APIs, CSS or asset imports.
 - `src/analytics/` is a provider-agnostic `track(event, props)`. Event names and props are typed in `events.ts`.
@@ -24,7 +25,7 @@ The personal creator website for Harmony at https://shesoffline.xyz. It is a sta
 
 - TypeScript strict with `noUncheckedIndexedAccess`; no `any` and no non-null assertions (`!`).
 - Tailwind v4 with design tokens in `src/index.css` `@theme`. Use the palette tokens (`ivory`, `champagne`, `gold`, `taupe`, `taupe-deep`, `espresso`, `ink`). Small text uses `taupe-deep` or darker, because `taupe` and `gold` fail contrast on ivory and are for large text and decoration only.
-- Shared component classes are `.eyebrow`, `.button-primary`, `.button-secondary`, `.text-link` and `.reveal`.
+- Shared component classes are `.eyebrow`, `.button-primary`, `.button-secondary` and `.text-link`.
 - Internal links use `InternalLink` (it preserves `utm_*`). External links use `ExternalLink` with a URL passed through `safeExternalUrl()` or `mailtoHref()`.
 - Images use `ResponsiveImage` with an `ImageAsset` from `config/images.ts` (it needs explicit width/height and real alt text). Only above-the-fold images get `priority`.
 - No inline `<script>` and no `style=""` attributes in HTML; the CSP forbids them. React `style` props are fine but unnecessary, so prefer Tailwind arbitrary values (e.g. `[animation-delay:120ms]`).
@@ -32,7 +33,7 @@ The personal creator website for Harmony at https://shesoffline.xyz. It is a sta
 
 ## Design philosophy
 
-A luxury fashion-editorial feel: a private invitation, not a link-in-bio template or a SaaS UI. That means large photography, a serif display face (Cormorant Garamond) with a light sans (Jost), generous whitespace, hairline borders and minimal navigation. Avoid stacks of cards, badges, heavy gradients and gratuitous animation. Motion is short CSS fades and reveals only, and it must respect `prefers-reduced-motion`. Design for mobile first, especially Instagram's in-app browser (about 390×660 usable); the desktop layout must still feel deliberate.
+A luxury fashion-editorial feel: a private invitation, not a link-in-bio template or a SaaS UI. That means large photography, a serif display face (Cormorant Garamond) with a light sans (Jost), generous whitespace, hairline borders and minimal navigation. Keep it simple: an elegant personal invitation, not a corporate site, link aggregator or shop. Avoid badges, filters, heavy gradients and gratuitous animation. **No entrance animations**: photos, headings and buttons are visible immediately. Transitions are 150–250 ms and respect `prefers-reduced-motion`. Touch targets are at least 44 px. Design for mobile first, especially Instagram's in-app browser (about 390×660 usable); the desktop layout must still feel deliberate.
 
 ## Hard constraints
 
@@ -44,5 +45,5 @@ A luxury fashion-editorial feel: a private invitation, not a link-in-bio templat
 - **Gifts are voluntary.** Never promise content, services or anything else in exchange.
 - **Privacy.** Never add Harmony's legal name, address, location, workplace or family details. Never send names, emails, Instagram usernames, payment data, full referrer URLs or non-UTM query parameters to analytics. No cookies or storage. No Meta Pixel or ad trackers. No secrets in client code or `VITE_*` variables.
 - **No scraped photographs.** Use only local placeholders or photos the owner supplies, processed with `npm run images` (which strips EXIF and GPS).
-- **Legal pages** are drafts generated from config (`src/config/legal.ts`). Don't invent a legal entity, address, email or jurisdiction; leave `[Owner to complete]` markers.
+- **Privacy & terms** (`/legal`) is generated from config (`src/config/legal.ts`) and published only after the owner sets `reviewed` and `lastUpdated`. Describe only what the site actually does. Don't invent a legal entity, address, email or jurisdiction, and never publish placeholder text.
 - **Don't deploy, change DNS, create accounts or purchase anything** without the owner's explicit approval.

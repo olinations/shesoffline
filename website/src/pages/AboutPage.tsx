@@ -15,23 +15,19 @@ export function AboutPage() {
           image={images.portrait}
           sizes="(min-width: 1152px) 480px, (min-width: 768px) 42vw, 100vw"
           priority
-          className="aspect-[4/5] w-full animate-fade object-cover"
+          className="aspect-[4/5] w-full object-cover"
         />
         <div className="flex flex-col gap-6 md:pb-8">
-          <p className="eyebrow animate-rise text-taupe-deep">{about.eyebrow}</p>
-          <h1 className="animate-rise text-5xl [animation-delay:80ms] sm:text-6xl lg:text-7xl">
-            {about.title}
-          </h1>
-          <p className="animate-rise font-display text-2xl text-espresso italic [animation-delay:160ms] sm:text-3xl">
-            {about.intro}
-          </p>
+          <p className="eyebrow text-taupe-deep">{about.eyebrow}</p>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl">{about.title}</h1>
+          <p className="font-display text-2xl text-espresso italic sm:text-3xl">{about.intro}</p>
         </div>
       </Container>
 
       <Container className="pb-8">
         <div className="grid gap-x-16 gap-y-12 border-t border-ink/10 pt-16 md:grid-cols-2">
           {about.sections.map((section) => (
-            <section key={section.heading} className="reveal flex flex-col gap-3">
+            <section key={section.heading} className="flex flex-col gap-3">
               <h2 className="text-3xl">{section.heading}</h2>
               <p className="text-espresso">{section.body}</p>
             </section>
@@ -39,7 +35,7 @@ export function AboutPage() {
         </div>
       </Container>
 
-      <figure className="reveal mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-24 text-center">
+      <figure className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-24 text-center">
         <blockquote className="font-display text-4xl italic sm:text-5xl">
           “{site.taglines.primary}”
         </blockquote>

@@ -1,15 +1,9 @@
 import { test as base, expect, type Locator } from '@playwright/test';
 
-export const ROUTES = [
-  '/',
-  '/exclusive',
-  '/wishlist',
-  '/gifts',
-  '/about',
-  '/privacy',
-  '/terms',
-  '/contact',
-] as const;
+/** Every page, as served by the preview build where unfinished features are visible. */
+export const ROUTES = ['/', '/exclusive', '/wishlist', '/gifts', '/style', '/legal'] as const;
+
+export const DESTINATIONS = [/My Private World/, /Spoil Me/, /Make My Day/, /Shop My Style/];
 
 /** Fails any test in which the page logs a console error or throws, e.g. a CSP violation. */
 export const test = base.extend<{ consoleErrors: string[] }>({

@@ -1,10 +1,9 @@
 import { content } from './content.ts';
-import { images } from './images.ts';
+import { features } from './features.ts';
 import { site } from './site.ts';
 import type { ImageAsset } from './types.ts';
 
-export type RouteKey =
-  'home' | 'exclusive' | 'wishlist' | 'gifts' | 'about' | 'privacy' | 'terms' | 'contact';
+export type RouteKey = 'home' | 'exclusive' | 'wishlist' | 'gifts' | 'style' | 'about' | 'legal';
 
 export interface RouteMeta {
   key: RouteKey;
@@ -19,7 +18,8 @@ export interface RouteMeta {
 /**
  * Single source of truth for page metadata. Used at runtime (document title) and at
  * build time, where each enabled route is written out as its own HTML file with
- * page-specific social preview tags (see build/site-plugin.ts).
+ * page-specific social preview tags (see build/site-plugin.ts). A disabled route
+ * doesn't exist at all: no HTML file, no navigation, and its URL shows the 404 page.
  */
 export const routes: Record<RouteKey, RouteMeta> = {
   home: {
@@ -36,7 +36,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
     title: content.exclusive.title,
     description: content.exclusive.body,
     image: site.social.image,
-    enabled: site.pages.exclusive,
+    enabled: features.exclusive,
   },
   wishlist: {
     key: 'wishlist',
@@ -44,7 +44,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
     title: content.wishlist.title,
     description: content.wishlist.subtitle,
     image: site.social.image,
-    enabled: site.pages.wishlist,
+    enabled: features.wishlist,
   },
   gifts: {
     key: 'gifts',
@@ -52,39 +52,31 @@ export const routes: Record<RouteKey, RouteMeta> = {
     title: content.gifts.title,
     description: content.gifts.subtitle,
     image: site.social.image,
-    enabled: site.pages.gifts,
+    enabled: features.gifts,
+  },
+  style: {
+    key: 'style',
+    path: '/style',
+    title: content.style.title,
+    description: content.style.subtitle,
+    image: site.social.image,
+    enabled: features.style,
   },
   about: {
     key: 'about',
     path: '/about',
     title: `About ${site.creatorName}`,
     description: content.about.intro,
-    image: images.social,
-    enabled: site.pages.about,
-  },
-  privacy: {
-    key: 'privacy',
-    path: '/privacy',
-    title: 'Privacy',
-    description: `How ${site.brandName} handles your information.`,
     image: site.social.image,
-    enabled: true,
+    enabled: features.about,
   },
-  terms: {
-    key: 'terms',
-    path: '/terms',
-    title: 'Terms',
-    description: `Terms of use for ${site.brandName}.`,
+  legal: {
+    key: 'legal',
+    path: '/legal',
+    title: content.legal.title,
+    description: `Privacy and website terms for ${site.brandName}.`,
     image: site.social.image,
-    enabled: true,
-  },
-  contact: {
-    key: 'contact',
-    path: '/contact',
-    title: content.contact.title,
-    description: content.contact.body,
-    image: site.social.image,
-    enabled: true,
+    enabled: features.legal,
   },
 };
 

@@ -31,7 +31,7 @@ export type AnalyticsConfig =
    */
   | { provider: 'plausible'; domain: string; apiHost: string };
 
-export type PageKey = 'exclusive' | 'wishlist' | 'gifts' | 'about';
+export type PageKey = 'exclusive' | 'wishlist' | 'gifts' | 'style' | 'about';
 
 export interface SiteConfig {
   brandName: string;
@@ -58,43 +58,32 @@ export interface SiteConfig {
 export interface LinksConfig {
   instagram: { url: string | null; handle: string | null };
   onlyFans: { url: string | null };
+  /** The full external wishlist, e.g. a Throne profile. */
   wishlist: { providerName: string; url: string | null };
   gifting: {
-    /** Display name of the monetary gifting provider, e.g. shown as "Continue to …". */
+    /** Display name of the monetary gifting provider, e.g. "Send a gift on …". */
     providerName: string | null;
-    /** General gifting page where the visitor chooses an amount themselves. */
+    /** The provider's page where visitors choose an amount themselves. */
     url: string | null;
-    /** Only true if the provider lets visitors enter their own amount. */
-    supportsCustomAmount: boolean;
   };
-  /** Public contact address. Use a dedicated inbox, not a personal address. */
-  contactEmail: string | null;
+  /** A dedicated creator inbox, never a personal address. Shown as an email icon. */
+  email: string | null;
 }
-
-export type GiftCategory = 'fashion' | 'beauty' | 'luxury' | 'little-luxuries';
 
 export interface Gift {
   /** Stable, unique, URL-safe id. Used in analytics; don't reuse ids. */
   id: string;
   name: string;
-  description?: string;
   /** Display price in major units (dollars, not cents). */
   price: number;
   /** ISO 4217 code, e.g. "USD". */
   currency: string;
-  category: GiftCategory;
-  /** Link to this gift on the gifting provider. null until a real link exists. */
+  /** This item on the gifting provider. The item is hidden in production until it's set. */
   url: string | null;
   available: boolean;
-  /** Featured gifts are shown larger and first. */
-  featured?: boolean;
-  /**
-   * Only set when the provider genuinely supports group contributions for this item.
-   * Changes the call to action from "Gift this" to "Contribute".
-   */
-  contributions?: boolean;
   /** Lower numbers come first. */
   order: number;
+  /** A real product photo. Items with placeholder images are hidden in production. */
   image: ImageAsset;
 }
 
@@ -103,8 +92,38 @@ export interface GiftAmount {
   amount: number;
   label: string;
   /**
-   * Amount-specific link, ONLY if the provider officially supports one.
-   * Never construct these by guessing URL parameters. null falls back to the general link.
+   * Amount-specific link, ONLY if the provider officially supports one. Never construct
+   * these by guessing URL parameters. Amounts without a link are not shown.
    */
   url: string | null;
+}
+
+/** One piece in a look, linked to a retailer (usually through an affiliate link). */
+export interface StyleProduct {
+  /** Unique within its look; used in analytics. */
+  id: string;
+  brand: string;
+  name: string;
+  /** Optional display price in major units. Omit if it changes often. */
+  price?: number;
+  currency?: string;
+  /** Affiliate or retailer link. null shows a disabled button. */
+  url: string | null;
+}
+
+/** An outfit or edit: a photo of Harmony wearing it, and the pieces in it. */
+export interface StyleLook {
+  /** Stable, unique, URL-safe id. Used in analytics. */
+  id: string;
+  title: string;
+  /** A sentence or two in Harmony's voice. */
+  description: string;
+  image: ImageAsset;
+  /** A link to shop the whole look at once (e.g. a collection page), if one exists. */
+  shopAllUrl: string | null;
+  /** Featured looks come first. */
+  featured?: boolean;
+  /** Lower numbers come first. */
+  order: number;
+  products: StyleProduct[];
 }

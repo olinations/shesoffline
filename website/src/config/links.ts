@@ -1,22 +1,22 @@
 import type { LinksConfig } from './types.ts';
 
 /**
- * External destinations. Anything left null renders a graceful "coming soon" state
- * instead of a link. Only https:// URLs are accepted (mailto: for the email).
+ * External destinations. A feature whose link is null is hidden from the public site
+ * (and shown in `npm run dev:preview`). Only https:// URLs are accepted.
  */
 export const links: LinksConfig = {
   // e.g. { url: 'https://www.instagram.com/yourhandle/', handle: '@yourhandle' }
   instagram: { url: null, handle: null },
 
-  // e.g. { url: 'https://onlyfans.com/yourhandle' }
+  // e.g. { url: 'https://onlyfans.com/yourhandle' }. "My Private World" appears once set.
   onlyFans: { url: null },
 
   // Throne keeps the shipping address private. e.g. url: 'https://throne.com/yourhandle'
   wishlist: { providerName: 'Throne', url: null },
 
   // Confirm the provider's terms allow this use BEFORE adding a link.
-  gifting: { providerName: null, url: null, supportsCustomAmount: false },
+  gifting: { providerName: null, url: null },
 
-  // Use a dedicated inbox, e.g. 'hello@shesoffline.xyz'. Never a personal address.
-  contactEmail: null,
+  // A dedicated inbox, e.g. 'hello@shesoffline.xyz'. Never a personal address.
+  email: null,
 };

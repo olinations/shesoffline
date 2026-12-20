@@ -4,7 +4,8 @@ import type { ImageAsset } from './types.ts';
  * Every image on the site is defined here.
  *
  * Placeholders live in public/images/<group>/placeholder-*.svg and are labelled
- * "PLACEHOLDER" so they can't be mistaken for finished artwork.
+ * "PLACEHOLDER". They are never shown on the public site: anything that still uses one
+ * appears only in `npm run dev:preview`.
  *
  * To use a real photo: put the original in images-src/<group>/, run `npm run images`,
  * then swap the placeholder() call for the optimized() snippet the script prints.
@@ -37,29 +38,42 @@ export function optimized(
   };
 }
 
+const hero: ImageAsset = {
+  ...optimized(
+    '/images/hero/harmony-beach',
+    [480, 800, 1200],
+    1200,
+    2018,
+    'Harmony laughing on the beach at golden hour in a floral off-the-shoulder dress',
+  ),
+  focus: '50% 22%',
+};
+
 export const images = {
-  hero: {
-    ...optimized(
-      '/images/hero/harmony-beach',
-      [480, 800, 1200],
-      1200,
-      2018,
-      'Harmony laughing on the beach at golden hour in a floral off-the-shoulder dress',
-    ),
-    focus: '50% 22%',
-  },
+  hero,
+  // Shown only on the About page, which is switched off for now.
   portrait: placeholder(
     '/images/profile/placeholder-portrait.svg',
     1200,
     1500,
     'Portrait of Harmony smiling, wearing a champagne silk blouse',
   ),
-  exclusive: placeholder(
-    '/images/exclusive/placeholder-exclusive.svg',
-    1200,
-    1600,
-    'Harmony in a dimly lit room, glancing toward the camera',
-  ),
+  // The hero photo until a dedicated "My Private World" photo is supplied.
+  exclusive: hero,
+  style: {
+    sunday: placeholder(
+      '/images/style/placeholder-look-sunday.svg',
+      1200,
+      1500,
+      'Harmony in a relaxed silk lounge set on a slow Sunday morning',
+    ),
+    evening: placeholder(
+      '/images/style/placeholder-look-evening.svg',
+      1200,
+      1500,
+      'Harmony dressed for an evening out in a satin slip dress',
+    ),
+  },
   social: {
     src: '/images/social/og-default.jpg',
     width: 1200,

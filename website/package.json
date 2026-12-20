@@ -9,7 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:preview": "VITE_PREVIEW_UNFINISHED=true vite",
     "build": "tsc --noEmit && vite build",
+    "build:preview": "VITE_PREVIEW_UNFINISHED=true vite build --outDir dist-preview",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -17,7 +19,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "npm run build && playwright test",
+    "test:e2e": "npm run build && npm run build:preview && playwright test",
     "images": "node scripts/optimize-images.ts",
     "brand-assets": "node scripts/generate-brand-assets.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run test:e2e"

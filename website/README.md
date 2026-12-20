@@ -4,16 +4,17 @@ The personal creator website for **Harmony**, published at **https://shesoffline
 
 > _I don't chase. I radiate._
 
-A mobile-first, editorial lifestyle site built mainly for visitors arriving from Instagram (bio, Stories, DMs). It has four destinations:
+A mobile-first personal landing page for visitors arriving from Instagram (bio, Stories, DMs). It leads to three destinations:
 
-| Path                             | Page                                                     |
-| -------------------------------- | -------------------------------------------------------- |
-| `/`                              | Hero, tagline and three calls to action                  |
-| `/exclusive`                     | **Beyond the Feed**: an 18+ notice and the OnlyFans link |
-| `/wishlist`                      | **Spoil me ♡**: gift catalogue linking to Throne         |
-| `/gifts`                         | **Make my day ♡**: voluntary monetary gifts              |
-| `/about`                         | About Harmony                                            |
-| `/privacy`, `/terms`, `/contact` | Legal drafts and contact                                 |
+| Path         | Page                                                                    |
+| ------------ | ----------------------------------------------------------------------- |
+| `/`          | Hero photo, tagline and the three destinations (plus Instagram/email)   |
+| `/exclusive` | **My Private World / Beyond the Feed**: one photo, 18+ notice, OnlyFans |
+| `/wishlist`  | **Spoil me ♡**: product grid linking to Throne                          |
+| `/gifts`     | **Make my day ♡**: one button to the gifting provider                   |
+| `/legal`     | **Privacy & terms**, linked from the footer                             |
+
+**The three destinations are always on the homepage and their pages always exist.** Until a provider URL is configured, its button (Continue, Gift this, See my full wishlist, Send a gift) is shown disabled and links nowhere. The Privacy & terms page is published only after owner review; until then it's visible locally with `npm run dev:preview`. The About page is switched off (`site.pages.about`).
 
 It is a fully static site, with no backend, database, accounts, cookies or payment handling. Gifts, payments and subscriptions all happen on the providers' own websites.
 
@@ -40,7 +41,7 @@ It is a fully static site, with no backend, database, accounts, cookies or payme
 
 ## Architecture
 
-**Stack:** React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 8, Lucide icons, Node 22 and npm. It is hosted on Cloudflare Pages.
+**Stack:** React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 8, Lucide icons, Node 22 and npm. It is hosted on Cloudflare as a Worker serving static assets (see Deployment).
 
 ```
 website/
@@ -58,11 +59,11 @@ website/
 ├── src/
 │   ├── config/              # ← Everything you edit lives here
 │   │   ├── site.ts          #   Brand, domain, taglines, page flags, indexing, analytics
-│   │   ├── links.ts         #   Instagram, OnlyFans, Throne, gifting provider, contact email
-│   │   ├── gifts.ts         #   Wishlist items, categories, gift amounts
+│   │   ├── links.ts         #   Instagram, OnlyFans, Throne, gifting provider, email
+│   │   ├── gifts.ts         #   Wishlist items, gift amounts
 │   │   ├── content.ts       #   All page copy
 │   │   ├── images.ts        #   Every image, with dimensions and alt text
-│   │   ├── legal.ts         #   Privacy/terms drafts, generated from the config above
+│   │   ├── legal.ts         #   Privacy notice and terms, generated from the config above
 │   │   ├── routes.ts        #   Page titles, descriptions, enabled routes
 │   │   ├── navigation.ts    #   Header and footer links
 │   │   └── types.ts         #   Types for all of the above
@@ -83,7 +84,7 @@ website/
 - Direct visits and refreshes of nested routes work, with a `200` status.
 - Unknown paths get `404.html` with a real `404` status, and the app renders the "This page is offline" page.
 
-**Design system.** The colours are warm ivory `#F7F0E8`, champagne `#E8D3BA`, muted gold `#B39773`, warm taupe `#927968`, deep espresso `#30211B` and soft black `#171413`. There is also a darker taupe `#6E5A4C`, used for small text so it meets WCAG AA contrast. Headings use **Cormorant Garamond** and body text uses **Jost**. Both are self-hosted variable fonts, with no Google Fonts requests. Motion is limited to short entrance fades and scroll reveals done in CSS only, and all of it is switched off when the visitor's device asks for reduced motion.
+**Design system.** The colours are warm ivory `#F7F0E8`, champagne `#E8D3BA`, muted gold `#B39773`, warm taupe `#927968`, deep espresso `#30211B` and soft black `#171413`. There is also a darker taupe `#6E5A4C`, used for small text so it meets WCAG AA contrast. Headings use **Cormorant Garamond** and body text uses **Jost**. Both are self-hosted variable fonts, with no Google Fonts requests. Nothing animates in: photos, headings and buttons are visible immediately. Motion is limited to 150–250 ms hover transitions and the menu fade, all switched off when the visitor's device asks for reduced motion.
 
 ---
 
@@ -96,42 +97,37 @@ cd website
 npm install
 npx playwright install chromium webkit   # once, for browser tests
 npm run dev                              # http://localhost:5173
+npm run dev:preview                      # same, with unfinished features shown
 ```
 
 ## Commands
 
 | Command                | What it does                                                   |
 | ---------------------- | -------------------------------------------------------------- |
-| `npm run dev`          | Development server with hot reload                             |
+| `npm run dev`          | Development server with hot reload (what production shows)     |
+| `npm run dev:preview`  | Development server with unfinished features visible            |
 | `npm run build`        | Type-check, then production build into `dist/`                 |
 | `npm run preview`      | Serve `dist/` on http://localhost:4173 with the production CSP |
 | `npm run typecheck`    | TypeScript only                                                |
 | `npm run lint`         | ESLint                                                         |
 | `npm run format`       | Prettier (write); `format:check` to verify                     |
 | `npm test`             | Unit and component tests (Vitest)                              |
-| `npm run test:e2e`     | Build, then Playwright browser tests                           |
+| `npm run test:e2e`     | Build production and preview, then Playwright browser tests    |
 | `npm run check`        | **Everything above.** Run before every push                    |
 | `npm run images`       | Optimize photographs from `images-src/` (see below)            |
 | `npm run brand-assets` | Regenerate placeholders, social image and icons                |
 
 ## Testing
 
-- **Unit and component tests** (`src/**/*.test.ts(x)`, `build/*.test.ts`): link validation, UTM handling, gift sorting and filtering, analytics payloads (including checks that no personal data is sent), page rendering with and without configured links, custom-amount validation, and the generated head tags and security headers.
-- **Browser tests** (`e2e/`), run in WebKit (iPhone 15) and Chromium (Pixel 8):
-  - internal navigation and UTM preservation
-  - direct loads and refreshes of every route
-  - 404 handling, with no unexpected redirects
-  - the mobile menu, including Escape and focus handling
-  - the skip link, wishlist filtering and the gift selector
-  - no dead links, popups or unlabeled buttons
-  - identical content regardless of user agent or referrer
-  - zero console errors, with the production CSP enforced
-- **Layout sweep** at **375, 390, 430, 768 and 1440 px** on every page: no horizontal overflow, and every image loads. A separate test checks that the three homepage calls to action sit above the fold in Instagram's shorter in-app viewport.
-- **Build checks**: per-page social tags, a non-indexed `404.html`, the security headers, and no published source maps.
+- **Unit and component tests** (`src/**/*.test.ts(x)`, `build/*.test.ts`): link validation, UTM handling, analytics payloads (including checks that no personal data is sent), the site as shipped (unfinished features hidden), fully configured (`src/configured.test.tsx`) and in preview mode, plus the generated head tags and security headers.
+- **Browser tests** (`e2e/`), in WebKit (iPhone 15) and Chromium (Pixel 8), against two builds served with the production CSP:
+  - **production** (`dist/`): all three destinations present, unconfigured provider buttons disabled with no external links, unreviewed legal page not published; 404, headers and robots correct
+  - **preview** (`dist-preview/`): UTM preservation, the browser back button, direct loads and refreshes, 404 handling, the mobile menu, the skip link, no entrance animations, no dead links or popups, and identical content for every user agent and referrer
+- **Layout sweep** at **375, 390, 430, 768 and 1440 px** on every page: no horizontal overflow, every image loads, and touch targets are at least 44 px on phones. A separate test checks all three destinations fit in Instagram's in-app viewport (375–430 × 660).
 
 ## Updating photographs
 
-All images are defined in `src/config/images.ts`. Placeholders are labelled **PLACEHOLDER** so they can't be mistaken for finished artwork.
+All images are defined in `src/config/images.ts`. Placeholders are labelled **PLACEHOLDER** so they can't be mistaken for finished artwork; the wishlist items still use them. My Private World uses the hero photo until a dedicated one is supplied.
 
 1. **Export the originals** as JPEG or PNG. From an iPhone, use AirDrop or Photos → Export, since HEIC isn't supported. Use full resolution, at least 1600 px wide for hero and exclusive photos and 1000 px for gifts.
 2. **Put them in `images-src/<group>/`**, where the group is `hero`, `profile`, `wishlist`, `exclusive` or `social`. For example: `images-src/hero/harmony-golden-hour.jpg`. This folder is git-ignored, so originals are never committed.
@@ -158,47 +154,51 @@ Never add a legal name, home address, family details, workplace or specific loca
 
 ## Configuring links
 
-Everything external is in **`src/config/links.ts`**. Each one starts as `null`, and anything left `null` shows a graceful "coming soon" state, never a broken button.
+Everything external is in **`src/config/links.ts`**. Each one starts as `null`; until it's set, the matching button is shown disabled.
 
 ```ts
 export const links: LinksConfig = {
   instagram: { url: 'https://www.instagram.com/yourhandle/', handle: '@yourhandle' },
   onlyFans: { url: 'https://onlyfans.com/yourhandle' },
   wishlist: { providerName: 'Throne', url: 'https://throne.com/yourhandle' },
-  gifting: { providerName: 'Provider', url: 'https://…', supportsCustomAmount: false },
-  contactEmail: 'hello@shesoffline.xyz',
+  gifting: { providerName: 'Provider', url: 'https://…' },
+  email: 'hello@shesoffline.xyz',
 };
 ```
 
+| Set this        | And this appears                                                         |
+| --------------- | ------------------------------------------------------------------------ |
+| `instagram.url` | Instagram icon in the hero and footer                                    |
+| `email`         | Email icon in the hero and footer; the address in the privacy notice     |
+| `onlyFans.url`  | **My Private World** on the homepage, in navigation, and `/exclusive`    |
+| `wishlist.url`  | **Spoil Me** and the "See my full wishlist" button (also: any live item) |
+| `gifting.url`   | **Make My Day** with one "Send a gift" button                            |
+
 - Only `https://` URLs are accepted. Anything else (typos, `http://`, `javascript:`) is treated as missing.
 - External links open in the **same tab** on purpose, because new windows and popups are unreliable in Instagram's in-app browser.
-- **Monetary gifting:** before adding a provider, confirm its terms allow personal, voluntary gifts for a creator like Harmony. Set `supportsCustomAmount: true` only if visitors can type their own amount on the provider's page.
-- **Contact email:** use a dedicated inbox, not a personal address. If you use Cloudflare Email Routing to forward `hello@shesoffline.xyz` (free), the address stays on-brand.
-- **Turning pages off:** set the flag in `site.pages` to `false` in `src/config/site.ts`. The page is then removed from routing, navigation, the homepage calls to action and the sitemap, and its URL returns the 404 page.
+- **Monetary gifting:** before adding a provider, confirm its terms allow personal, voluntary gifts for a creator like Harmony. Visitors choose the amount on the provider's page.
+- **Email:** use a dedicated inbox, not a personal address. Cloudflare Email Routing can forward `hello@shesoffline.xyz` for free.
+- **Turning a page off** regardless of links: set its flag in `site.pages` in `src/config/site.ts`.
 
 ## Configuring gifts
 
-**`src/config/gifts.ts`** holds the gifts. Add, remove or reorder entries; no component changes are needed.
+**`src/config/gifts.ts`** holds the wishlist. Add, remove or reorder entries; no component changes are needed.
 
 ```ts
 {
   id: 'silk-robe',                 // unique; used in analytics
   name: 'Something Silky',
-  description: 'For slow mornings.', // optional
   price: 95,                       // display only, in dollars
   currency: 'USD',
-  category: 'fashion',             // fashion | beauty | luxury | little-luxuries
-  url: 'https://throne.com/…',     // the item on Throne; null = "Link coming soon"
-  available: true,                 // false = "Not available right now"
-  featured: false,                 // true = shown large, first
-  contributions: false,            // true ONLY if Throne supports group-gifting this item
+  url: 'https://throne.com/…',     // the item on Throne; null = disabled button
+  available: true,                 // false hides it
   order: 3,                        // lower = earlier
-  image: images.gifts.silk,
+  image: images.gifts.silk,        // replace the placeholder with a real photo
 },
 ```
 
-- Category filters appear automatically for the categories you actually use. To rename them, edit `giftCategories`.
-- **Gift amounts** on `/gifts` are in `giftAmounts`. Give a preset a `url` **only** if the provider officially offers amount-specific links. Never build one by guessing URL parameters. Presets without a `url` use the general provider link, and the page tells the visitor they'll choose the amount on the provider's site.
+- The grid is two columns on phones, three on tablets and four on desktop. Each card shows the photo, name, price and a **Gift this** button.
+- **Suggested amounts** on `/gifts` are in `giftAmounts`. One appears only if you give it a `url`, and only do that if the provider officially offers links for an exact amount. Never build one by guessing URL parameters. With no amount links, the page shows a single button to the provider.
 - Throne handles fulfilment, so Harmony's shipping address is never shown here.
 
 ## Analytics
@@ -383,7 +383,7 @@ Then:
 
 Content and assets:
 
-- [ ] Real photographs replace every `placeholder-*.svg` (hero, portrait, exclusive, each gift), via `npm run images`, with alt text written
+- [ ] A real product photo for each wishlist item (and optionally a dedicated My Private World photo), via `npm run images`, with alt text written
 - [ ] Each photo checked for identifying details (addresses, landmarks, plates, reflections)
 - [ ] Copy in `src/config/content.ts` reviewed in Harmony's voice; no legal name, location, workplace or family details
 - [ ] Social preview image decided (typographic default or a photo) and checked in the Facebook Sharing Debugger
@@ -393,12 +393,12 @@ Links and providers:
 - [ ] Instagram URL and handle set
 - [ ] OnlyFans URL set, and the 18+ notice wording reviewed
 - [ ] Throne wishlist URL and per-item URLs set; prices match
-- [ ] Monetary gifting provider chosen, **its terms confirmed to allow this use**, and the URL set; `supportsCustomAmount` and amount links set only if the provider supports them
-- [ ] Contact email set (a dedicated inbox, e.g. Cloudflare Email Routing)
+- [ ] Monetary gifting provider chosen, **its terms confirmed to allow this use**, and the URL set; amount links only if the provider supports them
+- [ ] Creator email set (a dedicated inbox, e.g. Cloudflare Email Routing)
 
 Legal, privacy and analytics:
 
-- [ ] Privacy policy and terms reviewed by a qualified adviser, every `[Owner to complete]` filled in, `legalStatus.draft` set to `false` and `lastUpdated` set
+- [ ] Privacy & terms text reviewed (ideally by a qualified adviser), then `legalStatus.reviewed: true` and `lastUpdated` set in `src/config/legal.ts`
 - [ ] Analytics decision made (none, or Plausible configured with its goals and properties)
 - [ ] Indexing decision made (`indexing` true or false)
 
@@ -412,16 +412,16 @@ Deploy:
 
 ## Technical decisions
 
-| Decision                                             | Why                                                                                                  |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Static SPA plus per-route HTML generated at build    | Page-specific link previews and real 404s without SSR or a runtime                                   |
-| `wishlist.html` rather than `wishlist/index.html`    | Cloudflare serves `.html` files at clean URLs; directory indexes would add a trailing-slash redirect |
-| Self-hosted variable fonts (`@fontsource-variable`)  | No third-party requests (privacy, CSP) and faster first paint                                        |
-| Attribution kept in the URL, not in storage          | UTM survives internal navigation with no cookies and no consent banner                               |
-| Plausible via its Events API (no script tag)         | Cookieless, simpler CSP (`connect-src` only), and no third-party JavaScript on the page              |
-| Same-tab external links                              | Popups and `target="_blank"` misbehave in Instagram's in-app browser                                 |
-| Native `<dialog>` for the mobile menu                | Built-in focus trapping, Escape handling and an inert background                                     |
-| Scroll reveals in CSS (`animation-timeline: view()`) | No JavaScript; browsers without support just show the content                                        |
-| Disabled gift selector until a provider exists       | No controls that lead nowhere                                                                        |
-| TypeScript 6.0 (not 7)                               | `typescript-eslint` does not support TypeScript 7 yet                                                |
-| Vite's preview enforces the CSP                      | Policy regressions surface in local and browser tests                                                |
+| Decision                                            | Why                                                                                                  |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Static SPA plus per-route HTML generated at build   | Page-specific link previews and real 404s without SSR or a runtime                                   |
+| `wishlist.html` rather than `wishlist/index.html`   | Cloudflare serves `.html` files at clean URLs; directory indexes would add a trailing-slash redirect |
+| Self-hosted variable fonts (`@fontsource-variable`) | No third-party requests (privacy, CSP) and faster first paint                                        |
+| Attribution kept in the URL, not in storage         | UTM survives internal navigation with no cookies and no consent banner                               |
+| Plausible via its Events API (no script tag)        | Cookieless, simpler CSP (`connect-src` only), and no third-party JavaScript on the page              |
+| Same-tab external links                             | Popups and `target="_blank"` misbehave in Instagram's in-app browser                                 |
+| Native `<dialog>` for the mobile menu               | Built-in focus trapping, Escape handling and an inert background                                     |
+| No entrance animations                              | Content is visible the moment the page loads, which matters on slow in-app connections               |
+| Unfinished features hidden, previewed locally       | Visitors never see placeholders, fake products or controls that lead nowhere                         |
+| TypeScript 6.0 (not 7)                              | `typescript-eslint` does not support TypeScript 7 yet                                                |
+| Vite's preview enforces the CSP                     | Policy regressions surface in local and browser tests                                                |

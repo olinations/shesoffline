@@ -1,49 +1,26 @@
-import { track } from '../../analytics';
-import { footerNav } from '../../config/navigation';
-import { links } from '../../config/links';
+import { routes } from '../../config/routes';
 import { site } from '../../config/site';
-import { safeExternalUrl } from '../../lib/links';
-import { ExternalLink } from '../ui/ExternalLink';
 import { InternalLink } from '../ui/InternalLink';
-import { Wordmark } from '../ui/Wordmark';
+import { SocialLinks } from '../ui/SocialLinks';
 
-export function SiteFooter() {
-  const instagram = safeExternalUrl(links.instagram.url);
+export function SiteFooter({ showSocial }: { showSocial: boolean }) {
   return (
     <footer className="border-t border-ink/10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-14 text-center sm:px-10 md:flex-row md:justify-between md:text-left">
-        <div className="flex flex-col gap-2">
-          <Wordmark />
-          <p className="font-display text-lg text-taupe-deep italic">{site.taglines.primary}</p>
-        </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {footerNav.map((item) => (
-              <li key={item.to}>
-                <InternalLink
-                  to={item.to}
-                  className="eyebrow inline-block py-3 text-taupe-deep hover:text-ink"
-                >
-                  {item.label}
-                </InternalLink>
-              </li>
-            ))}
-            {instagram && (
-              <li>
-                <ExternalLink
-                  href={instagram}
-                  onClick={() => track('instagram_link_click', { link_type: 'footer' })}
-                  className="eyebrow inline-block py-3 text-taupe-deep hover:text-ink"
-                >
-                  Instagram
-                </ExternalLink>
-              </li>
-            )}
-          </ul>
-        </nav>
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-6 py-6 sm:justify-between sm:px-10">
         <p className="text-xs text-taupe-deep">
           © {new Date().getFullYear()} {site.brandName}
         </p>
+        <div className="flex items-center gap-4">
+          {routes.legal.enabled && (
+            <InternalLink
+              to={routes.legal.path}
+              className="eyebrow inline-flex min-h-11 items-center text-taupe-deep transition-colors duration-200 hover:text-ink"
+            >
+              {routes.legal.title}
+            </InternalLink>
+          )}
+          {showSocial && <SocialLinks placement="footer" className="-mr-3 text-taupe-deep" />}
+        </div>
       </div>
     </footer>
   );

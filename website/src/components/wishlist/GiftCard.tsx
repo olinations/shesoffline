@@ -1,53 +1,48 @@
 import { ArrowUpRight } from 'lucide-react';
 import { track } from '../../analytics';
 import { content } from '../../config/content';
-import { giftCategories } from '../../config/gifts';
 import type { Gift } from '../../config/types';
 import { formatPrice } from '../../lib/format';
 import { safeExternalUrl } from '../../lib/links';
 import { ExternalLink } from '../ui/ExternalLink';
 import { ResponsiveImage } from '../ui/ResponsiveImage';
 
-export function GiftCard({ gift, large = false }: { gift: Gift; large?: boolean }) {
-  const url = gift.available ? safeExternalUrl(gift.url) : null;
-  const price = formatPrice(gift.price, gift.currency);
-  const status = !gift.available ? 'Not available right now' : url ? null : 'Link coming soon';
+/**
+ * A product with its photo, name, price and a "Gift this" button. The whole card is the
+ * link; without a configured URL the button is shown disabled and nothing links anywhere.
+ */
+export function GiftCard({ gift }: { gift: Gift }) {
+  const url = safeExternalUrl(gift.url);
 
   const body = (
     <>
-      <div className="relative overflow-hidden">
-        <ResponsiveImage
-          image={gift.image}
-          sizes={large ? '(min-width: 768px) 66vw, 100vw' : '(min-width: 768px) 33vw, 50vw'}
-          className={`aspect-[4/5] w-full object-cover transition-transform duration-700 ease-editorial ${
-            url ? 'group-hover:scale-[1.03]' : ''
-          } ${gift.available ? '' : 'opacity-60 grayscale-[40%]'}`}
-        />
-      </div>
-      <div className={`mt-4 flex flex-col gap-1 ${large ? 'sm:mt-6' : ''}`}>
-        <p className="eyebrow text-[0.625rem] text-taupe-deep">
-          {large ? content.wishlist.featuredLabel : giftCategories[gift.category]}
-        </p>
-        <h3 className={`leading-tight ${large ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'}`}>
-          {gift.name}
-        </h3>
-        {gift.description && <p className="text-sm text-espresso/85 italic">{gift.description}</p>}
-        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span>{price}</span>
-          {status ? (
-            <span className="text-taupe-deep">· {status}</span>
-          ) : (
-            <span className="eyebrow inline-flex items-center gap-1 text-[0.625rem] text-taupe-deep group-hover:text-ink">
-              {gift.contributions ? 'Contribute' : 'Gift this'}
-              <ArrowUpRight aria-hidden="true" strokeWidth={1.25} className="size-3" />
-            </span>
-          )}
-        </p>
+      <ResponsiveImage
+        image={gift.image}
+        sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw"
+        className="aspect-[4/5] w-full object-cover"
+      />
+      <h2 className="mt-3 text-xl leading-tight sm:text-2xl">{gift.name}</h2>
+      <p className="mt-1 text-sm text-taupe-deep">{formatPrice(gift.price, gift.currency)}</p>
+      <div className="mt-auto pt-3">
+        {url ? (
+          <span className="eyebrow flex min-h-11 items-center justify-center gap-1.5 border border-ink/25 text-[0.625rem] transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-ivory">
+            {content.wishlist.giftCta}
+            <ArrowUpRight aria-hidden="true" strokeWidth={1.25} className="size-3.5" />
+          </span>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="eyebrow flex min-h-11 w-full cursor-not-allowed items-center justify-center border border-ink/15 text-[0.625rem] text-taupe-deep"
+          >
+            Coming soon
+          </button>
+        )}
       </div>
     </>
   );
 
-  if (!url) return <div>{body}</div>;
+  if (!url) return <div className="flex h-full flex-col">{body}</div>;
 
   return (
     <ExternalLink
@@ -59,7 +54,7 @@ export function GiftCard({ gift, large = false }: { gift: Gift; large?: boolean 
           currency: gift.currency,
         })
       }
-      className="group block"
+      className="group flex h-full flex-col"
     >
       {body}
     </ExternalLink>

@@ -6,18 +6,15 @@ export interface NavItem {
   label: string;
 }
 
-/** Main navigation, shown in the header on inner pages. Disabled pages drop out automatically. */
-export const primaryNav: NavItem[] = [
-  { route: routes.exclusive, label: content.home.ctas.exclusive.title },
-  { route: routes.wishlist, label: content.home.ctas.wishlist.title },
-  { route: routes.gifts, label: content.home.ctas.gifts.title },
-  { route: routes.about, label: 'About' },
-]
-  .filter(({ route }) => route.enabled)
-  .map(({ route, label }) => ({ to: route.path, label }));
+export type PrimaryKey = 'exclusive' | 'wishlist' | 'gifts' | 'style';
 
-export const footerNav: NavItem[] = [
-  { to: routes.privacy.path, label: 'Privacy' },
-  { to: routes.terms.path, label: 'Terms' },
-  { to: routes.contact.path, label: 'Contact' },
-];
+/** The destinations, in display order. Hidden features drop out automatically. */
+export const primaryKeys = (['exclusive', 'wishlist', 'gifts', 'style'] as const).filter(
+  (key): key is PrimaryKey => routes[key].enabled,
+);
+
+/** Navigation shown in the header on inner pages. */
+export const primaryNav: NavItem[] = primaryKeys.map((key) => ({
+  to: routes[key].path,
+  label: content.home.ctas[key].title,
+}));

@@ -27,7 +27,8 @@ export function SiteLayout() {
           <Outlet />
         </ErrorBoundary>
       </main>
-      <SiteFooter />
+      {/* The homepage shows the social icons in its hero. */}
+      <SiteFooter showSocial={!isHome} />
     </div>
   );
 }

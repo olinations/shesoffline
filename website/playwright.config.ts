@@ -1,6 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
+import { PREVIEW_URL, PRODUCTION_URL } from './e2e/servers';
 
-const port = 4173;
+// Two builds are served (both built by `npm run test:e2e`, both with the production CSP):
+// - production (dist/): exactly what visitors get with the current configuration;
+// - preview (dist-preview/): every unfinished feature visible, for layout and flow tests.
+// Vite allows one preview server per project unless --bypass-lock is passed.
+const server = (url: string, outDir: string) => ({
+  command: `npx vite preview --outDir ${outDir} --port ${new URL(url).port} --strictPort --bypass-lock`,
+  url,
+  reuseExistingServer: !process.env.CI,
+});
 
 export default defineConfig({
   testDir: 'e2e',
@@ -9,7 +18,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL: PREVIEW_URL,
     trace: 'retain-on-failure',
   },
   projects: [
@@ -23,10 +32,5 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  webServer: {
-    // Serves the production build (built by `npm run test:e2e`) with the production CSP.
-    command: `npx vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [server(PRODUCTION_URL, 'dist'), server(PREVIEW_URL, 'dist-preview')],
 });

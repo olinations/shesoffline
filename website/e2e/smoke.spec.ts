@@ -1,17 +1,39 @@
-import { bottomOf, expect, ROUTES, test } from './fixtures';
+import { bottomOf, DESTINATIONS, expect, ROUTES, test } from './fixtures';
 
+// Runs against the preview build (the same pages, plus the unreviewed legal page).
 test.describe('navigation', () => {
-  test('homepage calls to action are visible without scrolling', async ({ page }) => {
+  test('homepage destinations are visible without scrolling', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: 'Harmony' })).toBeVisible();
     const height = page.viewportSize()?.height ?? 0;
-    for (const name of [/My Private World/, /Spoil Me/, /Make My Day/]) {
-      const bottom = await bottomOf(page.getByRole('link', { name }));
-      expect(bottom, `${name} is above the fold`).toBeLessThanOrEqual(height);
+    for (const name of DESTINATIONS) {
+      expect(await bottomOf(page.getByRole('link', { name })), `${name}`).toBeLessThanOrEqual(
+        height,
+      );
     }
   });
 
-  test('CTAs navigate internally and keep campaign attribution', async ({ page }) => {
+  test('photo, heading and destinations are visible immediately, with no entrance animation', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const elements = [
+      page.locator('main img').first(),
+      page.getByRole('heading', { level: 1 }),
+      page.getByRole('link', { name: DESTINATIONS[0] }),
+    ];
+    for (const element of elements) {
+      const style = await element.evaluate((el) => {
+        const computed = getComputedStyle(el);
+        return { opacity: computed.opacity, animation: computed.animationName };
+      });
+      expect(style).toEqual({ opacity: '1', animation: 'none' });
+    }
+  });
+
+  test('destinations keep campaign attribution and the back button returns home', async ({
+    page,
+  }) => {
     await page.goto('/?utm_source=instagram&utm_medium=story&utm_campaign=launch');
     await page.getByRole('link', { name: /Spoil Me/ }).click();
     await expect(page).toHaveURL(
@@ -19,9 +41,14 @@ test.describe('navigation', () => {
     );
     await expect(page.getByRole('heading', { level: 1, name: 'Spoil me ♡' })).toBeVisible();
 
-    await page.goto('/?utm_source=instagram&utm_medium=bio');
+    await page.goBack();
+    await expect(page).toHaveURL('/?utm_source=instagram&utm_medium=story&utm_campaign=launch');
+    await expect(page.getByRole('heading', { level: 1, name: 'Harmony' })).toBeVisible();
+
     await page.getByRole('link', { name: /Make My Day/ }).click();
-    await expect(page).toHaveURL('/gifts?utm_source=instagram&utm_medium=bio');
+    await expect(page).toHaveURL(
+      '/gifts?utm_source=instagram&utm_medium=story&utm_campaign=launch',
+    );
   });
 
   for (const path of ROUTES.slice(1)) {
@@ -45,7 +72,7 @@ test.describe('navigation', () => {
   });
 
   test('mobile menu opens, navigates and closes with Escape', async ({ page }) => {
-    await page.goto('/about');
+    await page.goto('/wishlist');
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.getByRole('dialog', { name: 'Site menu' });
     await expect(menu).toBeVisible();
@@ -69,26 +96,6 @@ test.describe('navigation', () => {
   });
 });
 
-test.describe('interactions', () => {
-  test('wishlist filter narrows the gifts', async ({ page }) => {
-    await page.goto('/wishlist');
-    const gifts = page.getByRole('list', { name: 'Gifts' }).getByRole('heading');
-    await expect(gifts).toHaveCount(5);
-    await page.getByRole('button', { name: 'Beauty' }).click();
-    await expect(gifts).toHaveCount(1);
-    await expect(page).toHaveURL('/wishlist?category=beauty');
-  });
-
-  test('gift amounts are visible but not selectable until a provider is configured', async ({
-    page,
-  }) => {
-    await page.goto('/gifts');
-    await expect(page.getByRole('radio')).toHaveCount(5);
-    await expect(page.getByRole('radio', { name: /Treat me/ })).toBeDisabled();
-    await expect(page.getByText(/Gifting is opening soon/)).toBeVisible();
-  });
-});
-
 test.describe('integrity', () => {
   for (const path of ROUTES) {
     test(`${path} has no dead links or unlabeled buttons`, async ({ page }) => {
@@ -102,18 +109,12 @@ test.describe('integrity', () => {
         expect(href).not.toMatch(/^javascript:/i);
         expect(await link.getAttribute('target'), 'no popup windows').toBeNull();
       }
+      // Buttons are never submit buttons; disabled ones stand in for unconfigured links.
       for (const button of await page.getByRole('button').all()) {
         expect(await button.getAttribute('type')).toBe('button');
-        await expect(button).toBeEnabled();
       }
     });
   }
-
-  test('the OnlyFans link is not rendered while unconfigured', async ({ page }) => {
-    await page.goto('/exclusive');
-    await expect(page.getByText('Adults only (18+).')).toBeVisible();
-    await expect(page.getByRole('link', { name: /OnlyFans/ })).toHaveCount(0);
-  });
 
   test('content is identical regardless of referrer or user agent', async ({ browser }) => {
     const plain = await browser.newPage();
