@@ -2,7 +2,7 @@
  * Generates brand assets and clearly labelled placeholder images:
  *   public/favicon.svg, favicon-32.png, apple-touch-icon.png
  *   public/images/social/og-default.jpg   (1200×630 social preview)
- *   public/images/<group>/placeholder-*.svg
+ *   public/images/<group>/placeholder-*.svg (only for images that are still placeholders)
  *
  * Run with `npm run brand-assets`. Outputs are committed; re-run only to change them.
  */
@@ -28,19 +28,9 @@ interface Placeholder {
   height: number;
   label: string;
   dark?: boolean;
-  /** Vertical position of the label, 0–1. The hero's sits high, clear of the overlaid text. */
-  labelY?: number;
 }
 
 const placeholders: Placeholder[] = [
-  {
-    file: 'hero/placeholder-hero.svg',
-    width: 1200,
-    height: 1600,
-    label: 'Hero photograph',
-    dark: true,
-    labelY: 0.3,
-  },
   {
     file: 'profile/placeholder-portrait.svg',
     width: 1200,
@@ -71,7 +61,7 @@ const placeholders: Placeholder[] = [
   { file: 'wishlist/placeholder-coffee.svg', width: 800, height: 1000, label: 'Gift: coffee date' },
 ];
 
-function placeholderSvg({ width: w, height: h, label, dark, labelY = 0.5 }: Placeholder): string {
+function placeholderSvg({ width: w, height: h, label, dark }: Placeholder): string {
   const [top, bottom] = dark ? [palette.taupe, palette.ink] : [palette.champagne, palette.taupe];
   const unit = w / 100;
   // A tall arch: an editorial frame that reads as "photograph goes here".
@@ -96,9 +86,9 @@ function placeholderSvg({ width: w, height: h, label, dark, labelY = 0.5 }: Plac
   <path d="M${archX} ${archBottom} V${archTop + r} A${r} ${r} 0 0 1 ${archX + archW} ${archTop + r} V${archBottom} Z"
         fill="none" stroke="${palette.ivory}" stroke-opacity="0.55" stroke-width="${unit * 0.18}"/>
   <g fill="${palette.ivory}" text-anchor="middle">
-    <text x="${w / 2}" y="${h * labelY}" font-family="${sans}" font-size="${unit * 2.6}" letter-spacing="${unit * 0.9}">PLACEHOLDER</text>
-    <text x="${w / 2}" y="${h * labelY + unit * 7}" font-family="${serif}" font-style="italic" font-size="${unit * 4.6}">${label}</text>
-    <text x="${w / 2}" y="${h * labelY + unit * 12}" font-family="${sans}" font-size="${unit * 2}" fill-opacity="0.8">${w} × ${h}</text>
+    <text x="${w / 2}" y="${h * 0.5}" font-family="${sans}" font-size="${unit * 2.6}" letter-spacing="${unit * 0.9}">PLACEHOLDER</text>
+    <text x="${w / 2}" y="${h * 0.5 + unit * 7}" font-family="${serif}" font-style="italic" font-size="${unit * 4.6}">${label}</text>
+    <text x="${w / 2}" y="${h * 0.5 + unit * 12}" font-family="${sans}" font-size="${unit * 2}" fill-opacity="0.8">${w} × ${h}</text>
   </g>
 </svg>
 `;

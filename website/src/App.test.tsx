@@ -22,7 +22,7 @@ describe('navigation', () => {
     ]);
     expect(screen.getByRole('heading', { level: 1, name: 'Harmony' })).toBeInTheDocument();
     // The tagline appears under her name and again in the footer.
-    expect(screen.getAllByText("I don't chase. I just radiate.")).toHaveLength(2);
+    expect(screen.getAllByText("I don't chase. I radiate.")).toHaveLength(2);
   });
 
   it('navigates from a homepage CTA and records the click', async () => {

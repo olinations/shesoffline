@@ -2,7 +2,7 @@
 
 The personal creator website for **Harmony**, published at **https://shesoffline.xyz**.
 
-> _I don't chase. I just radiate._
+> _I don't chase. I radiate._
 
 A mobile-first, editorial lifestyle site built mainly for visitors arriving from Instagram (bio, Stories, DMs). It has four destinations:
 

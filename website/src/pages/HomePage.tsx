@@ -33,7 +33,7 @@ export function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/10 via-35% to-ink/95 lg:hidden"
+            className="absolute inset-0 bg-gradient-to-b from-ink/30 via-transparent via-30% to-ink/90 lg:hidden"
           />
         </div>
 

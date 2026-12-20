@@ -45,6 +45,7 @@ export function ResponsiveImage({
         fetchPriority={priority ? 'high' : 'auto'}
         decoding={priority ? 'sync' : 'async'}
         onError={() => setFailed(true)}
+        style={image.focus ? { objectPosition: image.focus } : undefined}
         className={`bg-champagne ${className}`}
       />
     </picture>

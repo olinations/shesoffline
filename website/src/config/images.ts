@@ -38,12 +38,16 @@ export function optimized(
 }
 
 export const images = {
-  hero: placeholder(
-    '/images/hero/placeholder-hero.svg',
-    1200,
-    1600,
-    'Harmony in soft evening light, looking over her shoulder',
-  ),
+  hero: {
+    ...optimized(
+      '/images/hero/harmony-beach',
+      [480, 800, 1200],
+      1200,
+      2018,
+      'Harmony laughing on the beach at golden hour in a floral off-the-shoulder dress',
+    ),
+    focus: '50% 22%',
+  },
   portrait: placeholder(
     '/images/profile/placeholder-portrait.svg',
     1200,

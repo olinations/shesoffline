@@ -11,6 +11,11 @@ export interface ImageAsset {
   height: number;
   /** Descriptive alternative text. Never leave empty for meaningful images. */
   alt: string;
+  /**
+   * Focal point kept in view when the image is cropped to fill a frame (CSS object-position),
+   * e.g. '50% 20%' to keep a face near the top in frame.
+   */
+  focus?: string;
   /** True while this is a placeholder awaiting a real photograph. */
   placeholder?: boolean;
 }

@@ -9,7 +9,7 @@ export const site: SiteConfig = {
   lang: 'en',
   locale: 'en_US',
   taglines: {
-    primary: "I don't chase. I just radiate.",
+    primary: "I don't chase. I radiate.",
     secondary: [
       'Beyond the feed.',
       'The best things happen offline.',
