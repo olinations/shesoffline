@@ -17,11 +17,11 @@ function Destination({ id }: { id: PrimaryKey }) {
     <InternalLink
       to={routes[id].path}
       onClick={() => track('homepage_cta_click', { link_type: id })}
-      className="group flex min-h-16 items-center gap-4 bg-white/25 px-4 py-3 transition-colors duration-200 hover:bg-white/35 lg:border-t lg:border-ink/15 lg:bg-transparent lg:px-0 lg:hover:bg-transparent"
+      className="group flex min-h-16 items-center gap-4 border-t border-ink/15 py-2.5"
     >
       <span className="flex-1">
         <span className="block font-display text-[1.75rem] leading-tight">{title}</span>
-        <span className="block text-sm text-ivory/85 lg:text-taupe-deep">{subtitle}</span>
+        <span className="block text-sm text-taupe-deep">{subtitle}</span>
       </span>
       <ArrowRight
         aria-hidden="true"
@@ -32,12 +32,16 @@ function Destination({ id }: { id: PrimaryKey }) {
   );
 }
 
+// One grid serves both layouts, so the heading and navigation exist only once.
+// Phones: the photo fills the top half with the wordmark above and Harmony's name at
+// its foot; the destinations sit below it on ivory, all within Instagram's in-app
+// viewport. Desktop: photo on the left, everything else vertically centred on the right.
+const desktopColumn = 'lg:col-start-2 lg:px-16 xl:px-24';
+
 export function HomePage() {
   return (
-    // Mobile: full-bleed photograph with content over a dark gradient, sized so every
-    // destination fits in Instagram's in-app browser. Desktop: photo left, content right.
-    <section className="relative isolate flex min-h-svh flex-col bg-ink text-ivory lg:grid lg:grid-cols-[1.15fr_1fr] lg:bg-transparent lg:text-ink">
-      <div className="absolute inset-0 -z-10 lg:relative lg:inset-auto lg:z-0 lg:h-svh lg:min-h-[44rem]">
+    <section className="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr_auto_auto_1fr]">
+      <div className="relative col-start-1 row-start-1 h-[50svh] min-h-80 lg:row-span-5 lg:h-svh lg:min-h-[44rem]">
         <ResponsiveImage
           image={images.hero}
           sizes="(min-width: 1024px) 54vw, 100vw"
@@ -46,36 +50,40 @@ export function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-ink/30 via-transparent via-30% to-ink/90 lg:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-ink/30 via-transparent via-35% to-ink/75 lg:hidden"
         />
       </div>
 
-      <div className="flex flex-1 flex-col px-6 pt-3 pb-7 sm:px-10 lg:justify-between lg:px-16 lg:py-12 xl:px-24">
-        <div className="flex min-h-11 items-center justify-between">
-          <Wordmark />
-          <SocialLinks placement="home" className="-mr-3" />
-        </div>
+      <div
+        className={`relative col-start-1 row-start-1 flex min-h-11 items-center justify-between self-start px-6 pt-3 text-ivory sm:px-10 lg:pt-12 lg:text-ink ${desktopColumn}`}
+      >
+        <Wordmark />
+        <SocialLinks placement="home" className="-mr-3" />
+      </div>
 
-        <div className="mt-auto lg:my-auto lg:max-w-md">
-          <h1 className="text-7xl sm:text-8xl">{site.creatorName}</h1>
-          <p className="mt-2 font-display text-2xl italic sm:text-3xl">{site.taglines.primary}</p>
+      <div
+        className={`relative col-start-1 row-start-1 self-end px-6 pb-4 text-ivory sm:px-10 lg:row-start-3 lg:pb-0 lg:text-ink ${desktopColumn}`}
+      >
+        <h1 className="text-7xl sm:text-8xl">{site.creatorName}</h1>
+        <p className="mt-1 font-display text-2xl italic sm:text-3xl">{site.taglines.primary}</p>
+      </div>
 
-          {primaryKeys.length > 0 ? (
-            <nav aria-label="Explore" className="mt-7 lg:mt-12">
-              <ul className="flex flex-col gap-2 lg:gap-0">
-                {primaryKeys.map((id) => (
-                  <li key={id}>
-                    <Destination id={id} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : (
-            <p className="mt-7 text-sm text-ivory/85 lg:text-taupe-deep">
-              {content.home.comingSoon}
-            </p>
-          )}
-        </div>
+      <div
+        className={`row-start-2 px-6 pt-2 pb-7 sm:px-10 lg:row-start-4 lg:max-w-[40rem] lg:pt-12 lg:pb-0 ${desktopColumn}`}
+      >
+        {primaryKeys.length > 0 ? (
+          <nav aria-label="Explore">
+            <ul className="flex flex-col">
+              {primaryKeys.map((id) => (
+                <li key={id}>
+                  <Destination id={id} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : (
+          <p className="text-sm text-taupe-deep">{content.home.comingSoon}</p>
+        )}
       </div>
     </section>
   );
