@@ -33,8 +33,8 @@ function Destination({ id }: { id: PrimaryKey }) {
 }
 
 // One grid serves both layouts, so the heading and navigation exist only once.
-// Phones: the photo fills the top half with Harmony's name and the wordmark at its
-// foot; the destinations sit below it on ivory, all within Instagram's in-app
+// Phones: the photo fills the top half, with the wordmark at its top right and
+// Harmony's name at its foot; the destinations sit below it on ivory, all within Instagram's in-app
 // viewport. Desktop: photo on the left, everything else vertically centred on the right.
 const desktopColumn = 'lg:col-start-2 lg:px-16 xl:px-24';
 
@@ -55,18 +55,16 @@ export function HomePage() {
       </div>
 
       <div
-        className={`relative col-start-1 row-start-1 flex min-h-11 items-center justify-end self-start px-6 pt-3 text-ivory sm:px-10 lg:pt-12 lg:text-ink ${desktopColumn}`}
+        className={`relative col-start-1 row-start-1 flex min-h-11 items-center justify-between self-start px-6 pt-3 text-ivory sm:px-10 lg:pt-12 lg:text-ink ${desktopColumn}`}
       >
-        <SocialLinks placement="home" className="-mr-3" />
+        <SocialLinks placement="home" className="-ml-3" />
+        <Wordmark className="ml-auto" />
       </div>
 
       <div
         className={`relative col-start-1 row-start-1 self-end px-6 pb-4 text-ivory sm:px-10 lg:row-start-3 lg:pb-0 lg:text-ink ${desktopColumn}`}
       >
-        <div className="flex items-end justify-between gap-3 lg:max-w-[28rem]">
-          <h1 className="text-[4rem] sm:text-8xl">{site.creatorName}</h1>
-          <Wordmark stacked className="shrink-0 pb-2 text-right sm:pb-3" />
-        </div>
+        <h1 className="text-7xl sm:text-8xl">{site.creatorName}</h1>
         <p className="mt-1 font-display text-2xl italic sm:text-3xl">{site.taglines.primary}</p>
       </div>
 
