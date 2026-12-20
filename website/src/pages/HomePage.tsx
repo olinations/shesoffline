@@ -17,7 +17,7 @@ function Destination({ id }: { id: PrimaryKey }) {
     <InternalLink
       to={routes[id].path}
       onClick={() => track('homepage_cta_click', { link_type: id })}
-      className="group flex min-h-16 items-center gap-4 border-t border-ink/15 py-2.5"
+      className="group flex min-h-16 items-center gap-4 border-t border-ink/[0.07] py-2.5"
     >
       <span className="flex-1">
         <span className="block font-display text-[1.75rem] leading-tight">{title}</span>
@@ -33,8 +33,8 @@ function Destination({ id }: { id: PrimaryKey }) {
 }
 
 // One grid serves both layouts, so the heading and navigation exist only once.
-// Phones: the photo fills the top half with the wordmark above and Harmony's name at
-// its foot; the destinations sit below it on ivory, all within Instagram's in-app
+// Phones: the photo fills the top half with Harmony's name and the wordmark at its
+// foot; the destinations sit below it on ivory, all within Instagram's in-app
 // viewport. Desktop: photo on the left, everything else vertically centred on the right.
 const desktopColumn = 'lg:col-start-2 lg:px-16 xl:px-24';
 
@@ -55,16 +55,18 @@ export function HomePage() {
       </div>
 
       <div
-        className={`relative col-start-1 row-start-1 flex min-h-11 items-center justify-between self-start px-6 pt-3 text-ivory sm:px-10 lg:pt-12 lg:text-ink ${desktopColumn}`}
+        className={`relative col-start-1 row-start-1 flex min-h-11 items-center justify-end self-start px-6 pt-3 text-ivory sm:px-10 lg:pt-12 lg:text-ink ${desktopColumn}`}
       >
-        <Wordmark />
         <SocialLinks placement="home" className="-mr-3" />
       </div>
 
       <div
         className={`relative col-start-1 row-start-1 self-end px-6 pb-4 text-ivory sm:px-10 lg:row-start-3 lg:pb-0 lg:text-ink ${desktopColumn}`}
       >
-        <h1 className="text-7xl sm:text-8xl">{site.creatorName}</h1>
+        <div className="flex items-end justify-between gap-3 lg:max-w-[28rem]">
+          <h1 className="text-[4rem] sm:text-8xl">{site.creatorName}</h1>
+          <Wordmark stacked className="shrink-0 pb-2 text-right sm:pb-3" />
+        </div>
         <p className="mt-1 font-display text-2xl italic sm:text-3xl">{site.taglines.primary}</p>
       </div>
 
@@ -75,7 +77,7 @@ export function HomePage() {
           <nav aria-label="Explore">
             <ul className="flex flex-col">
               {primaryKeys.map((id) => (
-                <li key={id}>
+                <li key={id} className="first:*:border-t-0">
                   <Destination id={id} />
                 </li>
               ))}

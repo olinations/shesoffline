@@ -53,15 +53,16 @@ for (const group of groups.filter((entry) => entry.isDirectory())) {
     const { width: originalWidth = 0, height: originalHeight = 0 } = await sharp(
       await oriented.clone().toBuffer(),
     ).metadata();
-    const widths = WIDTHS.filter((w) => w <= originalWidth);
-    if (widths.length === 0) widths.push(originalWidth);
+    // Standard widths up to the original, plus the original itself so no detail is lost.
+    const widths = WIDTHS.filter((w) => w < originalWidth);
+    widths.push(originalWidth);
 
     for (const width of widths) {
       const resized = oriented.clone().resize({ width, withoutEnlargement: true });
       const avif = path.join(outDir, `${base}-${width}.avif`);
       const webp = path.join(outDir, `${base}-${width}.webp`);
-      await resized.clone().avif({ quality: 55, effort: 6 }).toFile(avif);
-      await resized.clone().webp({ quality: 78, effort: 6 }).toFile(webp);
+      await resized.clone().avif({ quality: 72, effort: 6 }).toFile(avif);
+      await resized.clone().webp({ quality: 88, effort: 6 }).toFile(webp);
       await assertNoMetadata(avif);
       await assertNoMetadata(webp);
     }

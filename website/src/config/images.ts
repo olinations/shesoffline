@@ -41,9 +41,9 @@ export function optimized(
 const hero: ImageAsset = {
   ...optimized(
     '/images/hero/harmony-beach',
-    [480, 800, 1200],
-    1200,
-    2018,
+    [480, 800, 1200, 1320],
+    1320,
+    2220,
     'Harmony laughing on the beach at golden hour in a floral off-the-shoulder dress',
   ),
   focus: '50% 22%',
