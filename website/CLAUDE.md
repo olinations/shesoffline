@@ -1,6 +1,6 @@
 # CLAUDE.md: She's Offline
 
-The personal creator website for Harmony at https://shesoffline.xyz. It is a static React SPA hosted on Cloudflare: a simple, mobile-first landing page that takes Instagram visitors to three destinations (My Private World → OnlyFans, Spoil Me → wishlist, Make My Day → gifting provider). See README.md for setup, deployment and the launch checklist.
+The personal creator website for Harmony at https://shesoffline.xyz. It is a static React SPA hosted on Cloudflare: a simple, mobile-first landing page that takes Instagram visitors to four destinations (My Private World → OnlyFans, Spoil Me → wishlist, Make My Day → gifting provider, Shop My Style → affiliate links in `src/config/style.ts`). See README.md for setup, deployment and the launch checklist.
 
 ## Repository layout
 
@@ -14,7 +14,7 @@ The personal creator website for Harmony at https://shesoffline.xyz. It is a sta
 ## Architecture
 
 - `src/config/*` is the **only** place content, links, gifts, images, feature flags, analytics and indexing are defined. Pages read config; they never hard-code copy or URLs. Gifts are added, removed or reordered in `gifts.ts` with no component changes.
-- `src/config/features.ts` decides what is public. The three destinations and their pages are always shown; a provider button whose URL is missing is rendered as a disabled `DisabledAction` (or a disabled "Coming soon" on a wishlist card) and links nowhere. `/legal` is published only after owner review; `src/config/preview.ts` (`VITE_PREVIEW_UNFINISHED=true`, `npm run dev:preview`) shows it before then. **Never fabricate links, and don't remove navigation, pages, photos or content without the owner's approval.**
+- `src/config/features.ts` decides what is public. The four destinations and their pages are always shown; a provider button whose URL is missing is rendered as a disabled `DisabledAction` (or a disabled "Coming soon" on a wishlist card) and links nowhere. `/legal` is published only after owner review; `src/config/preview.ts` (`VITE_PREVIEW_UNFINISHED=true`, `npm run dev:preview`) shows it before then. **Never fabricate links, and don't remove navigation, pages, photos or content without the owner's approval.**
 - `src/config/routes.ts` is the single source for page titles, descriptions and enabled routes, used by the app and by the build.
 - `build/site-plugin.ts` writes `<route>.html` for each enabled route, with page-specific meta, plus `404.html`, `robots.txt`, an optional `sitemap.xml`, and `_headers` (CSP and security headers from `build/headers.ts`). Files in `src/config/` and `build/` are loaded by Node at build time: **use explicit `.ts` extensions in their relative imports** and keep them free of browser APIs, CSS or asset imports.
 - `src/analytics/` is a provider-agnostic `track(event, props)`. Event names and props are typed in `events.ts`.
@@ -42,6 +42,7 @@ A luxury fashion-editorial feel: a private invitation, not a link-in-bio templat
 - **Never fabricate** provider deep links, amount-specific URLs, payment APIs, or completed or successful transactions. A missing link is `null` and renders a graceful unavailable state. Analytics events are clicks or views, never conversions.
 - **Same content for everyone.** No user-agent, referrer or platform-specific behaviour, link cloaking, crawler-specific content or deceptive redirects.
 - **External links open in the same tab** (no `target="_blank"` or popups, because of Instagram's in-app browser) and must clearly state their destination. The OnlyFans link must be labelled as OnlyFans and paired with the 18+ notice.
+- **Affiliate links** on Shop My Style always sit beneath the commission disclosure; never remove or weaken it.
 - **Gifts are voluntary.** Never promise content, services or anything else in exchange.
 - **Privacy.** Never add Harmony's legal name, address, location, workplace or family details. Never send names, emails, Instagram usernames, payment data, full referrer URLs or non-UTM query parameters to analytics. No cookies or storage. No Meta Pixel or ad trackers. No secrets in client code or `VITE_*` variables.
 - **No scraped photographs.** Use only local placeholders or photos the owner supplies, processed with `npm run images` (which strips EXIF and GPS).

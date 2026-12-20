@@ -17,7 +17,7 @@ function Destination({ id }: { id: PrimaryKey }) {
     <InternalLink
       to={routes[id].path}
       onClick={() => track('homepage_cta_click', { link_type: id })}
-      className="group flex min-h-16 items-center gap-4 border-t border-ivory/25 py-3 lg:border-ink/15"
+      className="group flex min-h-16 items-center gap-4 bg-white/25 px-4 py-3 transition-colors duration-200 hover:bg-white/35 lg:border-t lg:border-ink/15 lg:bg-transparent lg:px-0 lg:hover:bg-transparent"
     >
       <span className="flex-1">
         <span className="block font-display text-[1.75rem] leading-tight">{title}</span>
@@ -62,7 +62,7 @@ export function HomePage() {
 
           {primaryKeys.length > 0 ? (
             <nav aria-label="Explore" className="mt-7 lg:mt-12">
-              <ul className="flex flex-col">
+              <ul className="flex flex-col gap-2 lg:gap-0">
                 {primaryKeys.map((id) => (
                   <li key={id}>
                     <Destination id={id} />

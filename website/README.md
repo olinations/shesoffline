@@ -4,7 +4,7 @@ The personal creator website for **Harmony**, published at **https://shesoffline
 
 > _I don't chase. I radiate._
 
-A mobile-first personal landing page for visitors arriving from Instagram (bio, Stories, DMs). It leads to three destinations:
+A mobile-first personal landing page for visitors arriving from Instagram (bio, Stories, DMs). It leads to four destinations:
 
 | Path         | Page                                                                    |
 | ------------ | ----------------------------------------------------------------------- |
@@ -12,9 +12,10 @@ A mobile-first personal landing page for visitors arriving from Instagram (bio, 
 | `/exclusive` | **My Private World / Beyond the Feed**: one photo, 18+ notice, OnlyFans |
 | `/wishlist`  | **Spoil me ♡**: product grid linking to Throne                          |
 | `/gifts`     | **Make my day ♡**: one button to the gifting provider                   |
+| `/style`     | **Shop My Style**: looks Harmony wears, with affiliate links per piece  |
 | `/legal`     | **Privacy & terms**, linked from the footer                             |
 
-**The three destinations are always on the homepage and their pages always exist.** Until a provider URL is configured, its button (Continue, Gift this, See my full wishlist, Send a gift) is shown disabled and links nowhere. The Privacy & terms page is published only after owner review; until then it's visible locally with `npm run dev:preview`. The About page is switched off (`site.pages.about`).
+**The four destinations are always on the homepage and their pages always exist.** Until a provider URL is configured, its button (Continue, Gift this, See my full wishlist, Send a gift, Shop, Shop the full look) is shown disabled and links nowhere. The Privacy & terms page is published only after owner review; until then it's visible locally with `npm run dev:preview`. The About page is switched off (`site.pages.about`).
 
 It is a fully static site, with no backend, database, accounts, cookies or payment handling. Gifts, payments and subscriptions all happen on the providers' own websites.
 
@@ -200,6 +201,29 @@ export const links: LinksConfig = {
 - The grid is two columns on phones, three on tablets and four on desktop. Each card shows the photo, name, price and a **Gift this** button.
 - **Suggested amounts** on `/gifts` are in `giftAmounts`. One appears only if you give it a `url`, and only do that if the provider officially offers links for an exact amount. Never build one by guessing URL parameters. With no amount links, the page shows a single button to the provider.
 - Throne handles fulfilment, so Harmony's shipping address is never shown here.
+
+## Configuring Shop My Style
+
+**`src/config/style.ts`** holds the looks. Each look is a photo of Harmony wearing it plus any number of pieces:
+
+```ts
+{
+  id: 'golden-hour',               // unique; used in analytics
+  title: 'Golden Hour',
+  description: 'Florals, bare shoulders and warm light.',
+  image: images.hero,              // a photo of Harmony in the look (see images.ts)
+  shopAllUrl: null,                // optional link to shop the whole look (e.g. a collection)
+  featured: true,                  // featured looks come first, labelled "Featured look"
+  order: 1,
+  products: [
+    { id: 'floral-dress', brand: 'Brand', name: 'Floral dress', price: 89, url: 'https://…' },
+  ],
+},
+```
+
+- `price` is optional; leave it out if it changes often. A piece or look without a `url` shows a disabled button.
+- The commission disclosure sits at the top of the page, and each list of pieces is labelled "Affiliate links". Keep the wording in `content.style.disclosure` accurate for the programs you join, and use only links you've been given by those programs.
+- The three looks shipped are placeholders ("Brand name", no links). The first uses the hero photo.
 
 ## Analytics
 
