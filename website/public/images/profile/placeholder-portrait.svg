@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#E8D3BA"/>
+      <stop offset="1" stop-color="#927968"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#F7F0E8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#F7F0E8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <rect width="1200" height="1500" fill="url(#glow)"/>
+  <path d="M263.99999999999994 1200 V636 A336.00000000000006 336.00000000000006 0 0 1 936 636 V1200 Z"
+        fill="none" stroke="#F7F0E8" stroke-opacity="0.55" stroke-width="2.16"/>
+  <g fill="#F7F0E8" text-anchor="middle">
+    <text x="600" y="750" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="31.200000000000003" letter-spacing="10.8">PLACEHOLDER</text>
+    <text x="600" y="834" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="55.199999999999996">Portrait photograph</text>
+    <text x="600" y="894" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" fill-opacity="0.8">1200 × 1500</text>
+  </g>
+</svg>

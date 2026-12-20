@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#E8D3BA"/>
+      <stop offset="1" stop-color="#927968"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#F7F0E8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#F7F0E8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <path d="M175.99999999999997 800 V424 A224.00000000000003 224.00000000000003 0 0 1 624 424 V800 Z"
+        fill="none" stroke="#F7F0E8" stroke-opacity="0.55" stroke-width="1.44"/>
+  <g fill="#F7F0E8" text-anchor="middle">
+    <text x="400" y="500" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20.8" letter-spacing="7.2">PLACEHOLDER</text>
+    <text x="400" y="556" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="36.8">Gift: something silky</text>
+    <text x="400" y="596" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill-opacity="0.8">800 × 1000</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# Original photographs may contain EXIF/GPS metadata — never commit them.
+images-src/
+
+# Test output
+playwright-report/
+test-results/
+coverage/
+
+# Editors / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.wrangler/

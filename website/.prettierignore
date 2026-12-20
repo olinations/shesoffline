@@ -1,0 +1,7 @@
+dist
+playwright-report
+test-results
+images-src
+package-lock.json
+public/images
+*.svg
