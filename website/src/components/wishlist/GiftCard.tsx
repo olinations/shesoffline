@@ -22,7 +22,9 @@ export function GiftCard({ gift }: { gift: Gift }) {
         className="aspect-[4/5] w-full object-cover"
       />
       <h2 className="mt-3 text-xl leading-tight sm:text-2xl">{gift.name}</h2>
-      <p className="mt-1 text-sm text-taupe-deep">{formatPrice(gift.price, gift.currency)}</p>
+      {gift.price !== undefined && (
+        <p className="mt-1 text-sm text-taupe-deep">{formatPrice(gift.price, gift.currency)}</p>
+      )}
       <div className="mt-auto pt-3">
         {url ? (
           <span className="eyebrow flex min-h-11 items-center justify-center gap-1.5 border border-ink/25 text-[0.625rem] transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-ivory">
@@ -50,8 +52,8 @@ export function GiftCard({ gift }: { gift: Gift }) {
       onClick={() =>
         track('wishlist_item_click', {
           gift_id: gift.id,
-          amount: gift.price,
           currency: gift.currency,
+          ...(gift.price !== undefined && { amount: gift.price }),
         })
       }
       className="group flex h-full flex-col"

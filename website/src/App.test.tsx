@@ -5,11 +5,28 @@ import { renderApp } from './test/render';
 
 vi.mock('./analytics', () => ({ track: vi.fn() }));
 
+// No links on any wishlist item, whatever src/config/gifts.ts currently holds.
+vi.mock('./config/gifts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('./config/gifts')>();
+  return { ...original, gifts: original.gifts.map((gift) => ({ ...gift, url: null })) };
+});
+
+// No external links at all, whatever src/config/links.ts currently holds.
+vi.mock('./config/links', () => ({
+  links: {
+    instagram: { url: null, handle: null },
+    onlyFans: { url: null },
+    wishlist: { providerName: 'Throne', url: null },
+    gifting: { providerName: null, url: null },
+    email: null,
+  },
+}));
+
 beforeEach(() => {
   vi.mocked(track).mockClear();
 });
 
-// The default configuration, as it ships: no external links and unreviewed legal text.
+// Nothing configured yet: no external links and unreviewed legal text.
 describe('homepage', () => {
   it('always shows the four destinations, without numbering', () => {
     renderApp('/');
@@ -57,7 +74,7 @@ describe('pages without provider links', () => {
   it('shows every wishlist item with a disabled button', () => {
     renderApp('/wishlist');
     const list = within(screen.getByRole('list', { name: 'Wishlist' }));
-    expect(list.getAllByRole('heading', { level: 2 })).toHaveLength(5);
+    expect(list.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0);
     for (const button of list.getAllByRole('button')) expect(button).toBeDisabled();
     expect(screen.getByRole('button', { name: /See my full wishlist on Throne/ })).toBeDisabled();
     expect(external()).toHaveLength(0);

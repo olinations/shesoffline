@@ -23,10 +23,16 @@ vi.mock('./config/gifts', async (importOriginal) => {
   const { images } = await import('./config/images');
   return {
     ...original,
-    gifts: original.gifts.map((gift, index) =>
-      index === 0
-        ? { ...gift, url: 'https://throne.com/example/item/bag', image: images.hero }
-        : gift,
+    gifts: original.gifts.map((gift) =>
+      gift.id === 'dream-bag'
+        ? {
+            ...gift,
+            name: 'Test Bag',
+            price: 1250,
+            url: 'https://throne.com/example/item/bag',
+            image: images.hero,
+          }
+        : { ...gift, url: null },
     ),
     giftAmounts: original.giftAmounts.map((option) =>
       option.amount === 25 ? { ...option, url: 'https://pay.example.com/harmony/25' } : option,
@@ -107,7 +113,7 @@ describe('wishlist', () => {
     renderApp('/wishlist');
     const list = within(screen.getByRole('list', { name: 'Wishlist' }));
     expect(list.getAllByRole('link')).toHaveLength(1);
-    const card = list.getByRole('link', { name: /My Dream Bag.*\$1,250.*Gift this/ });
+    const card = list.getByRole('link', { name: /Test Bag.*\$1,250.*Gift this/ });
     expect(card).toHaveAttribute('href', 'https://throne.com/example/item/bag');
     await userEvent.click(card);
     expect(track).toHaveBeenCalledWith('wishlist_item_click', {

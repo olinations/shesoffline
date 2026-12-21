@@ -50,21 +50,6 @@ const placeholders: Placeholder[] = [
     label: 'Look: date night',
     dark: true,
   },
-  { file: 'wishlist/placeholder-bag.svg', width: 800, height: 1000, label: 'Gift: dream bag' },
-  {
-    file: 'wishlist/placeholder-scent.svg',
-    width: 800,
-    height: 1000,
-    label: 'Gift: favourite scent',
-  },
-  {
-    file: 'wishlist/placeholder-silk.svg',
-    width: 800,
-    height: 1000,
-    label: 'Gift: something silky',
-  },
-  { file: 'wishlist/placeholder-flowers.svg', width: 800, height: 1000, label: 'Gift: flowers' },
-  { file: 'wishlist/placeholder-coffee.svg', width: 800, height: 1000, label: 'Gift: coffee date' },
 ];
 
 function placeholderSvg({ width: w, height: h, label, dark }: Placeholder): string {

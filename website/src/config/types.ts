@@ -74,8 +74,8 @@ export interface Gift {
   /** Stable, unique, URL-safe id. Used in analytics; don't reuse ids. */
   id: string;
   name: string;
-  /** Display price in major units (dollars, not cents). */
-  price: number;
+  /** Display price in major units (dollars, not cents); leave out to show no price. */
+  price?: number;
   /** ISO 4217 code, e.g. "USD". */
   currency: string;
   /** This item on the gifting provider. The item is hidden in production until it's set. */

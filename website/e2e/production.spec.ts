@@ -22,8 +22,6 @@ test('the homepage shows Harmony and all four destinations', async ({ page }) =>
 
 for (const [path, button] of [
   ['/exclusive', /^Continue/],
-  ['/wishlist', /See my full wishlist/],
-  ['/gifts', /Send a gift/],
   ['/style', /Shop the full look/],
 ] as const) {
   test(`${path} shows its page with the provider button disabled`, async ({ page }) => {
@@ -33,6 +31,22 @@ for (const [path, button] of [
     await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
   });
 }
+
+test('/gifts links to YouPay', async ({ page }) => {
+  await page.goto('/gifts');
+  await expect(page.getByRole('link', { name: /Send a gift on YouPay/ })).toHaveAttribute(
+    'href',
+    'https://youpay.me/shesoffline',
+  );
+});
+
+test('/wishlist links to the full wishlist on Throne', async ({ page }) => {
+  await page.goto('/wishlist');
+  await expect(page.getByRole('link', { name: /See my full wishlist on Throne/ })).toHaveAttribute(
+    'href',
+    'https://throne.com/shesoffline',
+  );
+});
 
 for (const hidden of HIDDEN) {
   test(`${hidden} is not published until it is configured`, async ({ page }) => {

@@ -81,30 +81,27 @@ export const images = {
     alt: "She's Offline — A little more of my world.",
   },
   gifts: {
-    bag: placeholder(
-      '/images/wishlist/placeholder-bag.svg',
-      800,
-      1000,
-      'A structured leather handbag',
+    ipad: optimized('/images/wishlist/ipad', [292], 292, 340, 'An iPad in space black'),
+    ipadPro: optimized(
+      '/images/wishlist/ipad-pro',
+      [480, 514],
+      514,
+      590,
+      'An iPad in a warm starlight finish',
     ),
-    scent: placeholder(
-      '/images/wishlist/placeholder-scent.svg',
-      800,
-      1000,
-      'A glass perfume bottle',
+    bag: optimized(
+      '/images/wishlist/ysl-bag',
+      [480, 800, 1200, 1260],
+      1260,
+      1260,
+      'The gold YSL charm and chain on a black leather Saint Laurent bag',
     ),
-    silk: placeholder('/images/wishlist/placeholder-silk.svg', 800, 1000, 'Folded champagne silk'),
-    flowers: placeholder(
-      '/images/wishlist/placeholder-flowers.svg',
-      800,
-      1000,
-      'A bouquet of garden roses',
-    ),
-    coffee: placeholder(
-      '/images/wishlist/placeholder-coffee.svg',
-      800,
-      1000,
-      'A latte in a ceramic cup',
+    flowers: optimized(
+      '/images/wishlist/roses',
+      [480, 744],
+      744,
+      864,
+      'Pink roses in a round white Venus et Fleur box',
     ),
   },
 } satisfies Record<string, ImageAsset | Record<string, ImageAsset>>;

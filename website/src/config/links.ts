@@ -12,10 +12,10 @@ export const links: LinksConfig = {
   onlyFans: { url: null },
 
   // Throne keeps the shipping address private. e.g. url: 'https://throne.com/yourhandle'
-  wishlist: { providerName: 'Throne', url: null },
+  wishlist: { providerName: 'Throne', url: 'https://throne.com/shesoffline' },
 
   // Confirm the provider's terms allow this use BEFORE adding a link.
-  gifting: { providerName: null, url: null },
+  gifting: { providerName: 'YouPay', url: 'https://youpay.me/shesoffline' },
 
   // A dedicated inbox, e.g. 'hello@shesoffline.xyz'. Never a personal address.
   email: null,

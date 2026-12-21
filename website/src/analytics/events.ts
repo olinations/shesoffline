@@ -13,7 +13,7 @@ export interface AnalyticsEventMap {
   /** Internal navigation from the homepage. */
   homepage_cta_click: { link_type: HomepageCta };
   // Outbound clicks. A click is only a click: it never means a subscription or gift happened.
-  wishlist_item_click: { gift_id: string; amount: number; currency: string };
+  wishlist_item_click: { gift_id: string; amount?: number; currency: string };
   wishlist_provider_click: { link_type: 'full_wishlist' };
   gift_provider_click: {
     amount: number | 'any';
